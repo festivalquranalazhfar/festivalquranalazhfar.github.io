@@ -2,7 +2,6 @@ import Link from "next/link";
 import Countdown from "@/components/Countdown";
 import MotifBand from "@/components/MotifBand";
 import { Crescent, Lantern, MosqueSkyline, Star8 } from "@/components/Ornaments";
-import PhotoGallery from "@/components/PhotoGallery";
 import { Eyebrow, QuoteBlock, SectionTitle } from "@/components/Section";
 import { competitions, faq, festival, fqa2, goals, hadith, logos, schedule, stats, verse } from "@/data/festival";
 import { withBase } from "@/lib/basePath";
@@ -207,9 +206,17 @@ export default function HomePage() {
       {/* ───────── GALERI ───────── */}
       <section className="mx-auto max-w-6xl px-4 py-24">
         <SectionTitle eyebrow={`Galeri · ${fqa2.date}`} title="Kilas balik FQA ke-2" desc={`“${fqa2.theme}”`} />
-        <PhotoGallery photos={fqa2.photos} limit={6} />
+        <div className="columns-2 gap-3 sm:columns-3">
+          {fqa2.categories.filter((c) => c.photos.length > 0).slice(0, 6).map((c) => (
+            <Link key={c.slug} href={`/galeri#${c.slug}`} className="group relative mb-3 block break-inside-avoid overflow-hidden rounded-2xl ring-1 ring-gold-300/40">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={withBase(c.photos[Math.floor(c.photos.length / 2)].src)} alt={c.title} loading="lazy" className="w-full transition duration-500 group-hover:scale-105" />
+              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-3 pb-2 pt-8 text-sm font-medium text-white">{c.emoji} {c.title} · {c.photos.length}</span>
+            </Link>
+          ))}
+        </div>
         <Link href="/galeri" className="mt-6 inline-block font-medium text-green-800 hover:text-gold-600 dark:text-gold-300">
-          Lihat {fqa2.photos.length} foto pilihan →
+          Lihat semua foto per kategori →
         </Link>
       </section>
 

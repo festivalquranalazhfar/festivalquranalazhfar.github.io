@@ -4,9 +4,8 @@ import MotifBand from "@/components/MotifBand";
 import { Crescent, Lantern, MosqueSkyline, Star8 } from "@/components/Ornaments";
 import PhotoGallery from "@/components/PhotoGallery";
 import { Eyebrow, QuoteBlock, SectionTitle } from "@/components/Section";
-import { competitions, faq, festival, goals, hadith, logos, schedule, stats, verse } from "@/data/festival";
+import { competitions, faq, festival, fqa2, goals, hadith, logos, schedule, stats, verse } from "@/data/festival";
 import { withBase } from "@/lib/basePath";
-import { getPhotos } from "@/lib/photos";
 
 const stars = [
   { top: "14%", left: "8%", size: 10, d: 3 },
@@ -19,7 +18,6 @@ const stars = [
 ];
 
 export default function HomePage() {
-  const photos = getPhotos("galeri");
   const wa = `https://wa.me/${festival.contacts[0].whatsapp}`;
 
   return (
@@ -208,11 +206,11 @@ export default function HomePage() {
 
       {/* ───────── GALERI ───────── */}
       <section className="mx-auto max-w-6xl px-4 py-24">
-        <SectionTitle eyebrow="Galeri" title="Momen festival" desc="Dokumentasi kegiatan Festival Qur'an Al-Azhfar." />
-        <PhotoGallery photos={photos} limit={6} />
-        {photos.length > 6 && (
-          <Link href="/galeri" className="mt-6 inline-block font-medium text-green-800 hover:text-gold-600 dark:text-gold-300">Lihat semua foto →</Link>
-        )}
+        <SectionTitle eyebrow={`Galeri · ${fqa2.date}`} title="Kilas balik FQA ke-2" desc={`“${fqa2.theme}”`} />
+        <PhotoGallery photos={fqa2.photos} limit={6} />
+        <Link href="/galeri" className="mt-6 inline-block font-medium text-green-800 hover:text-gold-600 dark:text-gold-300">
+          Lihat {fqa2.photos.length} foto pilihan →
+        </Link>
       </section>
 
       {/* ───────── FAQ ───────── */}

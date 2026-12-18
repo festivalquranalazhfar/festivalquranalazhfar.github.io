@@ -578,3 +578,35 @@ export const faq = [
   { q: "Apa beda kategori Ummi dan Umum?", a: "Pada Tartil dan Tahfidz, kategori Ummi dibagi menurut jilid (Jilid 1–4 dan Jilid 5 – Al-Qur'an), sedangkan kategori Umum dibagi menurut usia." },
   { q: "Bagaimana cara mendaftar?", a: "Hubungi Ustadzah Puput (0823-9323-4714) atau Ustadzah Wahyuni (0823-4955-9903) lewat WhatsApp." },
 ];
+
+// ─────────── GALERI FQA KE-2 (2025) ───────────
+// Foto pilihan dari folder Google Drive panitia; foto lengkap ada di driveUrl.
+export const fqa2 = {
+  title: "Festival Qur'an Al-Azhfar ke-2",
+  date: "Ahad, 21 Desember 2025 · 1 Rajab 1447 H",
+  theme: "Membangun Generasi Cinta Qur'an, Cerdas dan Berprestasi",
+  venue: "MIST Al-Azhfar, Gorontalo Utara",
+  driveUrl: "https://drive.google.com/drive/folders/1w2GhC3_hvjUIk2p79CTsAbZLX0a6Hx8y",
+  totalPhotos: 238,
+  totalVideos: 16,
+  photos: [
+    { src: "/foto/fqa-2/02-tamu-dan-peserta.jpg", caption: "Tamu undangan, peserta, dan pendamping memenuhi tenda acara" },
+    { src: "/foto/fqa-2/10-peserta-tahfidz.jpg", caption: "Peserta lomba Tahfidz siap tampil" },
+    { src: "/foto/fqa-2/05-sambutan-panitia.jpg", caption: "Sambutan pembukaan FQA 2025" },
+    { src: "/foto/fqa-2/03-mc-membuka-acara.jpg", caption: "Pembawa acara membuka festival" },
+    { src: "/foto/fqa-2/14-dewan-juri-tahfidz.jpg", caption: "Dewan juri Tahfidz Qur'an menguji peserta" },
+    { src: "/foto/fqa-2/12-peserta-tampil.jpg", caption: "Peserta tampil di panggung utama" },
+    { src: "/foto/fqa-2/11-piala-juara-umum.jpg", caption: "Piala Juara Umum dan para tamu kehormatan" },
+    { src: "/foto/fqa-2/09-peserta-dan-pendamping.jpg", caption: "Peserta Da'i Cilik dan Cerdas Cermat bersiap" },
+    { src: "/foto/fqa-2/16-dewan-juri-dai-cilik.jpg", caption: "Dewan juri Da'i Cilik" },
+    { src: "/foto/fqa-2/17-penyerahan-piala-tartil.jpg", caption: "Penyerahan piala Juara 2 Lomba Tartil" },
+    { src: "/foto/fqa-2/18-juara-cerdas-cermat.jpg", caption: "Juara 3 Lomba Cerdas Cermat" },
+    { src: "/foto/fqa-2/07-pembacaan-di-mimbar.jpg", caption: "Pembacaan di mimbar utama" },
+    { src: "/foto/fqa-2/13-peserta-siang-hari.jpg", caption: "Peserta menunggu giliran pada sesi siang" },
+    { src: "/foto/fqa-2/04-sambutan.jpg", caption: "Sambutan di panggung festival" },
+    { src: "/foto/fqa-2/08-peserta-menunggu.jpg", caption: "Peserta berbaju putih menunggu giliran" },
+    { src: "/foto/fqa-2/15-suasana-penonton.jpg", caption: "Suasana penonton dan keluarga peserta" },
+    { src: "/foto/fqa-2/06-mc-di-panggung.jpg", caption: "Pembawa acara memandu jalannya lomba" },
+    { src: "/foto/fqa-2/01-mc-acara.jpg", caption: "Para pembawa acara FQA 2025" },
+  ],
+};

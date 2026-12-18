@@ -10,14 +10,15 @@ export default function Navbar() {
   const pathname = usePathname().replace(/\/$/, "") || "/";
 
   return (
-    <header className="sticky top-0 z-30 border-b border-gold-300/15 bg-teal-950/80 text-white backdrop-blur-md">
+    <header className="sticky top-0 z-30 border-b border-gold-300/15 bg-green-950/80 text-white backdrop-blur-md">
       <nav className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
         <Link href="/" className="flex shrink-0 items-center gap-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={withBase("/logo/fqa-bulat.png")} alt="" className="h-8 w-8 rounded-full ring-1 ring-gold-300/60" />
+          <img src={withBase("/logo/fqa.png")} alt="" className="h-8 w-8 rounded-full bg-white" />
           <span className="font-display text-xl font-semibold tracking-wide">
             <span className="sm:hidden">{festival.shortName}</span>
-            <span className="hidden sm:inline">{festival.name}</span>
+            <span className="hidden sm:inline lg:hidden xl:inline">{festival.name}</span>
+            <span className="hidden lg:inline xl:hidden">{festival.shortName} 2026</span>
           </span>
         </Link>
         <ul className="ml-auto flex gap-1 overflow-x-auto text-sm">
@@ -28,12 +29,12 @@ export default function Navbar() {
                 <Link
                   href={h.href}
                   aria-label={h.title}
-                  className={`block whitespace-nowrap rounded-full px-3 py-1.5 transition ${
-                    active ? "bg-gold-300 text-teal-950" : "text-teal-100/80 hover:bg-white/10 hover:text-white"
+                  className={`block whitespace-nowrap rounded-full px-2.5 py-1.5 transition ${
+                    active ? "bg-gold-300 text-green-950" : "text-green-100/80 hover:bg-white/10 hover:text-white"
                   }`}
                 >
-                  <span className="md:hidden">{h.emoji}</span>
-                  <span className="hidden md:inline">{h.title}</span>
+                  <span className="lg:hidden">{h.emoji}</span>
+                  <span className="hidden lg:inline">{h.title}</span>
                 </Link>
               </li>
             );

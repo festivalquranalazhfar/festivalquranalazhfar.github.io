@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Amiri, Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import Link from "next/link";
+import MotifBand from "@/components/MotifBand";
 import Navbar from "@/components/Navbar";
 import { Crescent } from "@/components/Ornaments";
 import { festival, logos, nav } from "@/data/festival";
@@ -15,12 +16,11 @@ const amiri = Amiri({ subsets: ["arabic"], weight: ["400", "700"], variable: "--
 const themeScript = `(function(){try{var t=localStorage.getItem("tema");var d=t?t==="gelap":window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark",d)}catch(e){}})()`;
 
 export const metadata: Metadata = {
-  title: { default: `${festival.name} — ${festival.theme}`, template: `%s — ${festival.name}` },
+  title: { default: `${festival.name} 2026 — ${festival.theme}`, template: `%s — ${festival.name}` },
   description: festival.tagline,
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
-  const wa = festival.whatsapp ? `https://wa.me/${festival.whatsapp}` : "";
   const ig = festival.instagram ? `https://instagram.com/${festival.instagram}` : "";
 
   return (
@@ -32,7 +32,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Navbar />
         <main>{children}</main>
 
-        <footer className="relative overflow-hidden bg-teal-950 text-teal-100/70">
+        <MotifBand className="h-6" />
+        <footer className="relative overflow-hidden bg-green-950 text-green-100/70">
           <div className="pattern-star absolute inset-0 opacity-[0.05]" />
           <div className="relative mx-auto grid max-w-6xl gap-8 px-4 py-14 sm:grid-cols-3">
             <div>
@@ -66,7 +67,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               </p>
               <p className="mt-2 text-sm">🗓️ {festival.dateLabel}</p>
               <div className="mt-3 space-y-1 text-sm">
-                {wa && <p><a href={wa} className="hover:text-gold-200">💬 {festival.contactName} · {festival.phone}</a></p>}
+                {festival.contacts.map((c) => (
+                  <p key={c.phone}><a href={`https://wa.me/${c.whatsapp}`} className="hover:text-gold-200">💬 {c.name} · {c.phone}</a></p>
+                ))}
                 {ig && <p><a href={ig} className="hover:text-gold-200">📷 @{festival.instagram}</a></p>}
               </div>
             </div>

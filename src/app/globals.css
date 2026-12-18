@@ -8,13 +8,15 @@
   --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
   --font-arabic: var(--font-amiri), "Traditional Arabic", "Scheherazade New", serif;
 
-  --color-cream: #fbf7ee;
-  --color-night: #031c16;
-  --color-gold-200: #f3e3b5;
-  --color-gold-300: #e9cf85;
-  --color-gold-400: #d9b55a;
-  --color-gold-500: #c39a3a;
-  --color-gold-600: #9c7a2a;
+  --color-cream: #fbf4df;
+  --color-night: #04170c;
+  /* oranye khas juknis FQA */
+  --color-gold-200: #f8dcb0;
+  --color-gold-300: #f0b866;
+  --color-gold-400: #e29c45;
+  --color-gold-500: #cf832a;
+  --color-gold-600: #b0661a;
+  --color-brand-red: #c9461c;
 }
 
 :root { color-scheme: light; }
@@ -25,11 +27,11 @@ html { scroll-behavior: smooth; }
 
 /* Pola bintang delapan (girih) — dipakai sebagai latar */
 .pattern-star {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23e9cf85' stroke-width='1'%3E%3Cpath d='M40 8 L48 32 L72 40 L48 48 L40 72 L32 48 L8 40 L32 32 Z'/%3E%3Cpath d='M17 17 L40 26 L63 17 L54 40 L63 63 L40 54 L17 63 L26 40 Z'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3Cpath d='M0 0 L8 0 M0 0 L0 8 M80 0 L72 0 M80 0 L80 8 M0 80 L8 80 M0 80 L0 72 M80 80 L72 80 M80 80 L80 72'/%3E%3C/g%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23f0b866' stroke-width='1'%3E%3Cpath d='M40 8 L48 32 L72 40 L48 48 L40 72 L32 48 L8 40 L32 32 Z'/%3E%3Cpath d='M17 17 L40 26 L63 17 L54 40 L63 63 L40 54 L17 63 L26 40 Z'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3Cpath d='M0 0 L8 0 M0 0 L0 8 M80 0 L72 0 M80 0 L80 8 M0 80 L8 80 M0 80 L0 72 M80 80 L72 80 M80 80 L80 72'/%3E%3C/g%3E%3C/svg%3E");
   background-size: 80px 80px;
 }
 .pattern-star-dark {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23064e3b' stroke-width='1'%3E%3Cpath d='M40 8 L48 32 L72 40 L48 48 L40 72 L32 48 L8 40 L32 32 Z'/%3E%3Cpath d='M17 17 L40 26 L63 17 L54 40 L63 63 L40 54 L17 63 L26 40 Z'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23166534' stroke-width='1'%3E%3Cpath d='M40 8 L48 32 L72 40 L48 48 L40 72 L32 48 L8 40 L32 32 Z'/%3E%3Cpath d='M17 17 L40 26 L63 17 L54 40 L63 63 L40 54 L17 63 L26 40 Z'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3C/g%3E%3C/svg%3E");
   background-size: 80px 80px;
 }
 

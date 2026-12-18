@@ -5,13 +5,17 @@ Dibuat dengan **Next.js + Tailwind CSS + TypeScript**, di-hosting gratis di **Gi
 
 ## Halaman
 
-| Halaman        | Isi                                                                     |
-|----------------|-------------------------------------------------------------------------|
-| `/`            | Hero + Bismillah + hitung mundur, ayat & hadits, tentang, cabang lomba, jadwal ringkas, galeri, FAQ |
-| `/lomba`       | 7 cabang lomba: golongan usia, ketentuan, kriteria penilaian            |
-| `/jadwal`      | Jadwal 3 hari dalam bentuk timeline                                     |
-| `/pendaftaran` | Alur & syarat pendaftaran, tombol formulir online / WhatsApp            |
-| `/galeri`      | Galeri foto otomatis dari `public/foto/galeri/`                         |
+| Halaman        | Isi                                                                   |
+|----------------|-----------------------------------------------------------------------|
+| `/`            | Hero + hitung mundur, logo penyelenggara, tentang & tujuan, 8 cabang lomba, jadwal ringkas, galeri, FAQ |
+| `/tentang`     | Latar belakang, 6 tujuan, penutup (dari Juknis FQA 2026)               |
+| `/lomba`       | 8 cabang lomba: peserta, kategori, materi, teknis, kriteria penilaian |
+| `/jadwal`      | Tabel waktu & tempat pelaksanaan 19–20 Desember 2026                  |
+| `/pendaftaran` | Persyaratan umum peserta, tahapan registrasi, kontak WhatsApp panitia |
+| `/panitia`     | Struktur panitia (SK Yayasan) dan tugas tiap bidang                   |
+| `/galeri`      | Galeri foto otomatis dari `public/foto/galeri/`                       |
+
+Sumber isi: Juknis FQA 2026 dan pamflet resmi. Anggaran festival sengaja tidak dimuat.
 
 ## ✏️ Mengubah isi
 

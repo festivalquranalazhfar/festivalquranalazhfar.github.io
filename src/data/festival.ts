@@ -1,36 +1,46 @@
-// ✏️ Semua isi utama situs ada di file ini. Ubah sesuai data festival yang sebenarnya.
+// ✏️ Semua isi utama situs ada di file ini (sumber: pamflet resmi FQA 2026).
 
 export const festival = {
-  name: "Festival Qur'an Al-Azhfar",
+  name: "Festival Quran Al-Azhfar",
   shortName: "FQA",
-  edition: "Tahun 1448 H",
+  edition: "FQA 2026",
   theme: "Membumikan Al-Qur'an, Menerangi Generasi",
   tagline:
-    "Panggung bagi para penghafal, pelantun, dan pecinta Al-Qur'an di Gorontalo Utara — merayakan kalam Allah dengan suara, tulisan, dan akhlak.",
-  organizer: "Keluarga Besar Al-Azhfar",
+    "Festival lomba Qur'ani untuk santri TPQ, siswa SD/MI, dan SMP/MTs di Gorontalo Utara — tartil, tahfizh, adzan, dai cilik, dan banyak lagi.",
+  organizer: "Yayasan Al-Azhfar Kab. Gorontalo Utara",
   madeBy: "King Iman",
 
-  // Tanggal & jam acara (zona WITA = +08:00), mis. "2027-01-23T08:00:00+08:00".
-  // Biarkan "" jika belum pasti → situs menampilkan "Segera diumumkan".
-  startDate: "",
-  dateLabel: "Segera diumumkan",
-  registrationDeadline: "Segera diumumkan",
+  // Hari pertama (WITA = +08:00) → dipakai untuk hitung mundur di beranda.
+  startDate: "2026-12-19T08:00:00+08:00",
+  endDate: "2026-12-20T23:59:00+08:00",
+  dateLabel: "19–20 Desember 2026",
 
-  venue: "Lokasi segera diumumkan",
+  venue: "MIST Al-Azhfar",
   city: "Kabupaten Gorontalo Utara, Provinsi Gorontalo",
+  levels: ["TPQ", "SD/MI", "SMP/MTs"],
 
-  // Kontak. Kosongkan ("") jika tidak ingin ditampilkan.
-  // WhatsApp: format internasional tanpa + atau 0 di depan, mis. "6281234567890"
-  whatsapp: "",
-  instagram: "",
-  // Link formulir pendaftaran online (mis. Google Form). Kosongkan jika belum ada.
+  // Kontak panitia
+  contactName: "Ustadzah Puput",
+  phone: "082393234714",
+  whatsapp: "6282393234714", // format internasional untuk link wa.me
+  instagram: "alazhfar.event",
+  // Link formulir pendaftaran online (mis. Google Form). Kosongkan jika daftar lewat WhatsApp.
   registrationUrl: "",
+
+  poster: "/foto/pamflet-fqa-2026.jpg",
 };
+
+export const logos = [
+  { src: "/logo/fqa.png", name: "Festival Quran Al-Azhfar (FQA)" },
+  { src: "/logo/ummi.png", name: "Ummi" },
+  { src: "/logo/rumah-quran.png", name: "Rumah Qur'an Gorontalo Utara" },
+  { src: "/logo/al-azhfar.png", name: "Yayasan Al-Azhfar Kab. Gorontalo Utara" },
+];
 
 export const nav = [
   { href: "/", emoji: "🕌", title: "Beranda" },
-  { href: "/lomba", emoji: "📖", title: "Cabang Lomba" },
-  { href: "/jadwal", emoji: "🗓️", title: "Jadwal" },
+  { href: "/lomba", emoji: "📖", title: "Kategori Lomba" },
+  { href: "/jadwal", emoji: "🗓️", title: "Waktu & Tempat" },
   { href: "/pendaftaran", emoji: "📝", title: "Pendaftaran" },
   { href: "/galeri", emoji: "📷", title: "Galeri" },
 ];
@@ -48,10 +58,10 @@ export const hadith = {
 };
 
 export const stats = [
-  { label: "Cabang lomba", value: "7" },
-  { label: "Hari festival", value: "3" },
-  { label: "Kategori usia", value: "Anak – Dewasa" },
-  { label: "Biaya pendaftaran", value: "Gratis" },
+  { label: "Kategori lomba", value: "8" },
+  { label: "Tanggal", value: "19–20 Des 2026" },
+  { label: "Tingkat", value: "TPQ · SD · SMP" },
+  { label: "Tempat", value: "MIST Al-Azhfar" },
 ];
 
 export type Competition = {
@@ -60,137 +70,94 @@ export type Competition = {
   title: string;
   arabic: string;
   desc: string;
-  categories: string[];
-  rules: string[];
-  criteria: string[];
+  divisions: string[]; // "Umum" dan/atau "Ummi" sesuai pamflet
 };
 
 export const competitions: Competition[] = [
   {
-    slug: "tilawah",
-    emoji: "🎙️",
-    title: "Tilawah Al-Qur'an",
-    arabic: "تلاوة",
-    desc: "Membaca Al-Qur'an dengan lagu (nagham) yang indah, tajwid yang tepat, dan fashahah yang fasih.",
-    categories: ["Anak-anak (maks. 14 tahun)", "Remaja (maks. 24 tahun)", "Dewasa (maks. 40 tahun)"],
-    rules: ["Durasi 7 menit", "Maqra' (ayat) ditentukan panitia lewat undian", "Minimal membawakan 3 lagu"],
-    criteria: ["Tajwid", "Fashahah & adab", "Suara", "Lagu (nagham)"],
-  },
-  {
     slug: "tartil",
     emoji: "🌙",
-    title: "Tartil Al-Qur'an",
+    title: "Tartil",
     arabic: "ترتيل",
-    desc: "Membaca Al-Qur'an secara perlahan dan jelas tanpa lagu, menonjolkan ketepatan tajwid dan makhraj.",
-    categories: ["Anak-anak (maks. 12 tahun)"],
-    rules: ["Durasi 5 menit", "Bacaan murattal, tanpa lagu", "Maqra' diundi sebelum tampil"],
-    criteria: ["Tajwid", "Makharijul huruf", "Kelancaran", "Adab membaca"],
+    desc: "Membaca Al-Qur'an dengan perlahan, jelas, dan sesuai kaidah tajwid serta makharijul huruf.",
+    divisions: ["Umum", "Ummi"],
   },
   {
-    slug: "tahfidz",
+    slug: "tahfizh",
     emoji: "🧠",
-    title: "Tahfidz Al-Qur'an",
+    title: "Tahfizh",
     arabic: "تحفيظ",
-    desc: "Uji hafalan Al-Qur'an: peserta melanjutkan ayat yang dibacakan juri secara acak.",
-    categories: ["1 Juz (Juz 30)", "5 Juz", "10 Juz", "30 Juz"],
-    rules: ["3 soal sambung ayat dari juri", "Setiap soal dibaca ±1 halaman", "Peringatan juri mengurangi nilai"],
-    criteria: ["Kelancaran hafalan", "Tajwid", "Fashahah"],
+    desc: "Uji hafalan Al-Qur'an: melanjutkan ayat yang dibacakan dewan juri dengan lancar dan bertajwid.",
+    divisions: ["Umum", "Ummi"],
   },
   {
-    slug: "kaligrafi",
-    emoji: "🖋️",
-    title: "Kaligrafi (Khat)",
-    arabic: "خط",
-    desc: "Menulis ayat Al-Qur'an dengan kaidah khat yang indah, mulai dari naskah hingga hiasan mushaf.",
-    categories: ["Naskah (Naskhi & Tsuluts)", "Hiasan Mushaf", "Dekorasi"],
-    rules: ["Waktu pengerjaan 4–6 jam", "Kertas disediakan panitia", "Alat tulis & cat dibawa peserta"],
-    criteria: ["Kaidah khat", "Keindahan & komposisi", "Kebersihan", "Ketepatan teks ayat"],
-  },
-  {
-    slug: "azan",
+    slug: "adzan",
     emoji: "📣",
-    title: "Lomba Azan",
+    title: "Adzan",
     arabic: "أذان",
-    desc: "Mengumandangkan azan dengan suara merdu, makhraj yang benar, dan penuh penghayatan.",
-    categories: ["Anak-anak (maks. 12 tahun)", "Remaja (maks. 20 tahun)"],
-    rules: ["Azan lengkap dengan doa setelah azan", "Tanpa pengeras suara pribadi", "Berpakaian muslim rapi"],
-    criteria: ["Makhraj & tajwid", "Suara", "Irama", "Penghayatan"],
+    desc: "Mengumandangkan adzan dengan suara merdu, lafaz yang benar, dan penuh penghayatan.",
+    divisions: ["Umum"],
+  },
+  {
+    slug: "dai-cilik",
+    emoji: "🎤",
+    title: "Dai Cilik",
+    arabic: "داعي",
+    desc: "Menyampaikan ceramah singkat dengan percaya diri, dalil yang tepat, dan pesan yang menyentuh.",
+    divisions: ["Umum"],
   },
   {
     slug: "cerdas-cermat",
     emoji: "💡",
-    title: "Cerdas Cermat Al-Qur'an",
+    title: "Cerdas Cermat",
     arabic: "مسابقة",
-    desc: "Adu pengetahuan beregu seputar isi kandungan Al-Qur'an, sejarah turunnya, dan ilmu tajwid.",
-    categories: ["Tingkat SD/MI (tim 3 orang)", "Tingkat SMP/MTs (tim 3 orang)"],
-    rules: ["Babak penyisihan tertulis", "Final: soal wajib, rebutan, dan lemparan", "Satu tim mewakili satu lembaga"],
-    criteria: ["Ketepatan jawaban", "Kecepatan", "Kerja sama tim"],
+    desc: "Adu pengetahuan beregu seputar Al-Qur'an, ilmu tajwid, dan wawasan keislaman.",
+    divisions: ["Umum"],
   },
   {
-    slug: "hadroh",
-    emoji: "🥁",
-    title: "Hadroh & Shalawat",
-    arabic: "حضرة",
-    desc: "Penampilan grup rebana membawakan shalawat Nabi dengan aransemen yang harmonis.",
-    categories: ["Grup (5–12 orang)"],
-    rules: ["Durasi 10 menit", "Membawakan 1 lagu wajib & 1 lagu pilihan", "Alat musik dibawa sendiri"],
-    criteria: ["Vokal", "Harmonisasi pukulan", "Kekompakan", "Penampilan"],
+    slug: "hafalan-doa",
+    emoji: "🤲",
+    title: "Hafalan Doa",
+    arabic: "دعاء",
+    desc: "Melafalkan doa-doa harian dengan hafalan yang lancar dan bacaan yang fasih.",
+    divisions: ["Umum"],
+  },
+  {
+    slug: "fashion-show",
+    emoji: "👗",
+    title: "Fashion Show",
+    arabic: "أزياء",
+    desc: "Peragaan busana muslim/muslimah yang syar'i, rapi, dan penuh percaya diri.",
+    divisions: ["Umum"],
+  },
+  {
+    slug: "kaligrafi",
+    emoji: "🖋️",
+    title: "Kaligrafi",
+    arabic: "خط",
+    desc: "Menulis dan menghias ayat atau kalimat thayyibah dengan seni khat yang indah.",
+    divisions: ["Umum"],
   },
 ];
 
-export const schedule = [
-  {
-    day: "Hari 1",
-    title: "Pembukaan",
-    items: [
-      { time: "07.30", title: "Registrasi ulang peserta", place: "Meja panitia" },
-      { time: "08.30", title: "Pembukaan & tilawah pembuka", place: "Panggung utama" },
-      { time: "10.00", title: "Tartil & Azan (anak-anak)", place: "Panggung utama" },
-      { time: "13.30", title: "Kaligrafi (semua golongan)", place: "Aula" },
-      { time: "19.30", title: "Malam tilawah & tabligh akbar", place: "Panggung utama" },
-    ],
-  },
-  {
-    day: "Hari 2",
-    title: "Babak Penyisihan",
-    items: [
-      { time: "08.00", title: "Tahfidz 1 & 5 Juz", place: "Ruang A" },
-      { time: "08.00", title: "Cerdas cermat — penyisihan tertulis", place: "Ruang B" },
-      { time: "13.30", title: "Tilawah anak & remaja", place: "Panggung utama" },
-      { time: "16.00", title: "Azan remaja", place: "Panggung utama" },
-      { time: "19.30", title: "Festival hadroh & shalawat", place: "Panggung utama" },
-    ],
-  },
-  {
-    day: "Hari 3",
-    title: "Final & Penutupan",
-    items: [
-      { time: "08.00", title: "Tahfidz 10 & 30 Juz", place: "Ruang A" },
-      { time: "09.00", title: "Final cerdas cermat", place: "Panggung utama" },
-      { time: "13.30", title: "Tilawah dewasa", place: "Panggung utama" },
-      { time: "19.30", title: "Pengumuman juara & penutupan", place: "Panggung utama" },
-    ],
-  },
+export const days = [
+  { day: "Hari 1", date: "Sabtu, 19 Desember 2026" },
+  { day: "Hari 2", date: "Ahad, 20 Desember 2026" },
 ];
 
 export const registrationSteps = [
-  { title: "Pilih cabang lomba", desc: "Baca ketentuan tiap cabang dan pastikan usia sesuai golongan." },
-  { title: "Siapkan berkas", desc: "Fotokopi akta/KTP/kartu pelajar, pas foto 3×4, dan surat rekomendasi lembaga (jika ada)." },
-  { title: "Isi formulir", desc: "Daftar lewat formulir online atau hubungi panitia via WhatsApp." },
-  { title: "Registrasi ulang", desc: "Datang di hari pertama, tunjukkan bukti pendaftaran, dan ambil nomor peserta." },
-];
-
-export const requirements = [
-  "Beragama Islam dan berdomisili di Provinsi Gorontalo",
-  "Usia sesuai golongan pada hari pelaksanaan",
-  "Setiap peserta hanya boleh mengikuti satu cabang lomba perorangan",
-  "Berpakaian muslim/muslimah yang rapi dan sopan",
-  "Bersedia mematuhi keputusan dewan hakim yang bersifat mutlak",
+  { title: "Pilih kategori lomba", desc: "Delapan kategori: Tartil, Tahfizh, Adzan, Dai Cilik, Cerdas Cermat, Hafalan Doa, Fashion Show, dan Kaligrafi." },
+  { title: "Cek tingkat peserta", desc: "Terbuka untuk tingkat TPQ, SD/MI, dan SMP/MTs." },
+  { title: "Hubungi panitia", desc: "Daftar lewat WhatsApp Ustadzah Puput di 0823-9323-4714." },
+  { title: "Hadir di lokasi", desc: "Datang ke MIST Al-Azhfar pada 19–20 Desember 2026." },
 ];
 
 export const faq = [
-  { q: "Apakah ada biaya pendaftaran?", a: "Tidak. Pendaftaran festival ini gratis untuk semua cabang lomba." },
-  { q: "Boleh ikut lebih dari satu cabang?", a: "Boleh mengikuti satu cabang perorangan ditambah satu cabang beregu (cerdas cermat atau hadroh)." },
-  { q: "Bagaimana maqra' ditentukan?", a: "Untuk tilawah dan tartil, maqra' diundi panitia di hadapan peserta sebelum tampil." },
-  { q: "Apakah ada hadiah?", a: "Juara 1–3 setiap golongan mendapat piala, piagam, dan uang pembinaan. Semua peserta mendapat sertifikat." },
+  { q: "Siapa saja yang boleh ikut?", a: "Peserta tingkat TPQ, SD/MI, dan SMP/MTs." },
+  {
+    q: "Apa beda kategori Umum dan Ummi?",
+    a: "Tartil dan Tahfizh dibuka dalam dua kategori: Umum dan Ummi. Untuk memastikan kategori yang sesuai bagi peserta, silakan tanyakan kepada panitia.",
+  },
+  { q: "Kapan dan di mana festival diadakan?", a: "Sabtu–Ahad, 19–20 Desember 2026, di MIST Al-Azhfar, Gorontalo Utara." },
+  { q: "Bagaimana cara mendaftar?", a: "Hubungi Ustadzah Puput lewat WhatsApp di 0823-9323-4714. Info terbaru juga ada di Instagram @alazhfar.event." },
 ];

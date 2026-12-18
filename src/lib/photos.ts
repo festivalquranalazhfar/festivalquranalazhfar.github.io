@@ -13,7 +13,7 @@ function toCaption(file: string): string {
     .replace(/^\d{4}[-_]\d{2}[-_]\d{2}[-_ ]?/, "") // buang tanggal di depan nama file
     .replace(/[-_]+/g, " ")
     .trim();
-  return base ? base.charAt(0).toUpperCase() + base.slice(1) : "Festival Qur'an Al-Azhfar";
+  return base ? base.charAt(0).toUpperCase() + base.slice(1) : "Festival Quran Al-Azhfar";
 }
 
 export function getPhotos(folder: string): Photo[] {

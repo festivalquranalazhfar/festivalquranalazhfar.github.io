@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 // Hitung mundur menuju hari pertama festival. Tanpa tanggal → "Segera diumumkan".
-export default function Countdown({ target, fallback }: { target: string; fallback: string }) {
+export default function Countdown({ target, end: endDate, fallback }: { target: string; end?: string; fallback: string }) {
   const [now, setNow] = useState<number | null>(null);
 
   useEffect(() => {
@@ -32,9 +32,12 @@ export default function Countdown({ target, fallback }: { target: string; fallba
   ];
 
   if (now !== null && diff === 0) {
+    const finished = endDate ? now > new Date(endDate).getTime() : false;
     return (
       <div className="rounded-3xl border border-gold-300/30 bg-white/5 px-6 py-5 text-center backdrop-blur">
-        <p className="font-display text-3xl text-gold-200">Festival sedang berlangsung ✨</p>
+        <p className="font-display text-3xl text-gold-200">
+          {finished ? "Alhamdulillah, festival telah selesai 🤲" : "Festival sedang berlangsung ✨"}
+        </p>
       </div>
     );
   }

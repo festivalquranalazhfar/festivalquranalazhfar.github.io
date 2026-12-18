@@ -1,6 +1,6 @@
-# 🌙 Festival Qur'an Al-Azhfar
+# 🌙 Festival Quran Al-Azhfar (FQA) 2026
 
-Situs resmi **Festival Qur'an Al-Azhfar** — Gorontalo Utara. Tema Islami (hijau zamrud & emas, pola bintang delapan, lentera, siluet masjid), dengan tombol tema gelap/terang.
+Situs resmi **Festival Quran Al-Azhfar (FQA)** — 19–20 Desember 2026, MIST Al-Azhfar, Gorontalo Utara. Tingkat TPQ, SD/MI, SMP/MTs. Tema Islami (hijau zamrud & emas, pola bintang delapan, lentera, siluet masjid), dengan tombol tema gelap/terang.
 Dibuat dengan **Next.js + Tailwind CSS + TypeScript**, di-hosting gratis di **GitHub Pages**. Fondasinya sama dengan situs `mancingalazhfar.github.io`.
 
 ## Halaman

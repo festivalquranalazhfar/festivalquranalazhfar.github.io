@@ -1,59 +1,50 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/Section";
-import { competitions } from "@/data/festival";
+import { competitions, festival } from "@/data/festival";
 
-export const metadata: Metadata = { title: "Cabang Lomba" };
+export const metadata: Metadata = { title: "Kategori Lomba" };
 
 export default function LombaPage() {
   return (
     <>
-      <PageHeader emoji="📖" arabic="مسابقة القرآن" title="Cabang Lomba" subtitle="Ketentuan, golongan usia, dan kriteria penilaian setiap cabang lomba." />
+      <PageHeader emoji="📖" arabic="مسابقة القرآن" title="Kategori Lomba" subtitle={`8 lomba untuk tingkat ${festival.levels.join(", ")} · ${festival.dateLabel} · ${festival.venue}`} />
 
-      <nav className="mx-auto flex max-w-5xl flex-wrap gap-2 px-4 pt-4">
-        {competitions.map((c) => (
-          <a key={c.slug} href={`#${c.slug}`} className="rounded-full border border-gold-300/60 bg-white px-3 py-1.5 text-sm text-emerald-900 hover:bg-gold-200/40 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-100">
-            {c.emoji} {c.title}
-          </a>
-        ))}
-      </nav>
-
-      <div className="mx-auto max-w-5xl space-y-6 px-4 py-12">
-        {competitions.map((c) => (
-          <article key={c.slug} id={c.slug} className="scroll-mt-24 overflow-hidden rounded-3xl border border-gold-300/40 bg-white dark:border-emerald-900 dark:bg-emerald-950/60">
-            <header className="flex items-center gap-4 border-b border-gold-300/30 bg-gradient-to-r from-emerald-900 to-emerald-800 px-6 py-5 text-white dark:border-emerald-900">
-              <span className="text-4xl">{c.emoji}</span>
-              <div className="flex-1">
-                <h2 className="font-display text-3xl font-semibold">{c.title}</h2>
-                <p className="text-sm text-emerald-100/80">{c.desc}</p>
-              </div>
-              <span className="font-arabic hidden text-4xl text-gold-300 sm:block" lang="ar">{c.arabic}</span>
-            </header>
-            <div className="grid gap-6 p-6 md:grid-cols-3">
-              {[
-                { title: "Golongan", items: c.categories },
-                { title: "Ketentuan", items: c.rules },
-                { title: "Kriteria penilaian", items: c.criteria },
-              ].map((col) => (
-                <div key={col.title}>
-                  <h3 className="mb-2 text-xs font-semibold uppercase tracking-widest text-gold-600 dark:text-gold-400">{col.title}</h3>
-                  <ul className="space-y-1.5 text-sm text-slate-700 dark:text-slate-300">
-                    {col.items.map((it) => (
-                      <li key={it} className="flex gap-2"><span className="text-gold-500">✦</span>{it}</li>
+      <div className="mx-auto max-w-5xl px-4 py-12">
+        <div className="overflow-hidden rounded-3xl border border-gold-300/50 bg-white shadow-sm dark:border-teal-900 dark:bg-teal-950/60">
+          <div className="grid grid-cols-[1fr_auto] bg-gradient-to-r from-teal-900 to-teal-800 px-6 py-3 text-xs font-semibold uppercase tracking-widest text-gold-200">
+            <span>Lomba</span>
+            <span>Kategori</span>
+          </div>
+          <ul>
+            {competitions.map((c) => (
+              <li key={c.slug} id={c.slug} className="scroll-mt-24 border-t border-gold-300/30 px-6 py-5 first:border-t-0 dark:border-teal-900">
+                <div className="flex items-start gap-4">
+                  <span className="text-3xl">{c.emoji}</span>
+                  <div className="flex-1">
+                    <h2 className="flex flex-wrap items-baseline gap-x-3 font-display text-2xl font-semibold text-teal-950 dark:text-teal-50">
+                      {c.title}
+                      <span className="font-arabic text-xl text-gold-600 dark:text-gold-300" lang="ar">{c.arabic}</span>
+                    </h2>
+                    <p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{c.desc}</p>
+                  </div>
+                  <div className="flex shrink-0 flex-col items-end gap-1.5 sm:flex-row">
+                    {c.divisions.map((d) => (
+                      <span key={d} className="rounded-full bg-gold-300 px-3 py-1 text-xs font-semibold text-teal-950">{d}</span>
                     ))}
-                  </ul>
+                  </div>
                 </div>
-              ))}
-            </div>
-          </article>
-        ))}
-
-        <div className="rounded-3xl border border-amber-300 bg-amber-50 p-5 text-sm leading-relaxed text-amber-900 dark:border-amber-900 dark:bg-amber-950/50 dark:text-amber-100">
-          ⚖️ Keputusan dewan hakim bersifat mutlak dan tidak dapat diganggu gugat. Panitia berhak mengubah ketentuan jika diperlukan;
-          perubahan akan diumumkan di situs ini.
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <Link href="/pendaftaran" className="inline-block rounded-full bg-emerald-800 px-6 py-3 font-semibold text-white hover:bg-emerald-700">
+        <div className="mt-6 rounded-3xl border border-amber-300 bg-amber-50 p-5 text-sm leading-relaxed text-amber-900 dark:border-amber-900 dark:bg-amber-950/50 dark:text-amber-100">
+          ℹ️ Ketentuan teknis tiap lomba (durasi, materi, dan penilaian) disampaikan oleh panitia. Tanyakan langsung kepada {festival.contactName} di{" "}
+          <strong>{festival.phone}</strong>.
+        </div>
+
+        <Link href="/pendaftaran" className="mt-8 inline-block rounded-full bg-teal-800 px-6 py-3 font-semibold text-white hover:bg-teal-700">
           Daftar sekarang →
         </Link>
       </div>

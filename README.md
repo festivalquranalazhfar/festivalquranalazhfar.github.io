@@ -1,0 +1,43 @@
+# 🌙 Festival Qur'an Al-Azhfar
+
+Situs resmi **Festival Qur'an Al-Azhfar** — Gorontalo Utara. Tema Islami (hijau zamrud & emas, pola bintang delapan, lentera, siluet masjid), dengan tombol tema gelap/terang.
+Dibuat dengan **Next.js + Tailwind CSS + TypeScript**, di-hosting gratis di **GitHub Pages**. Fondasinya sama dengan situs `mancingalazhfar.github.io`.
+
+## Halaman
+
+| Halaman        | Isi                                                                     |
+|----------------|-------------------------------------------------------------------------|
+| `/`            | Hero + Bismillah + hitung mundur, ayat & hadits, tentang, cabang lomba, jadwal ringkas, galeri, FAQ |
+| `/lomba`       | 7 cabang lomba: golongan usia, ketentuan, kriteria penilaian            |
+| `/jadwal`      | Jadwal 3 hari dalam bentuk timeline                                     |
+| `/pendaftaran` | Alur & syarat pendaftaran, tombol formulir online / WhatsApp            |
+| `/galeri`      | Galeri foto otomatis dari `public/foto/galeri/`                         |
+
+## ✏️ Mengubah isi
+
+Hampir semua isi ada di **`src/data/festival.ts`**:
+
+- **Tanggal festival** → `startDate` (mis. `"2027-01-23T08:00:00+08:00"`) dan `dateLabel` (mis. `"23–25 Januari 2027"`). Saat `startDate` diisi, hitung mundur di beranda aktif otomatis.
+- **Tempat, kontak WhatsApp/Instagram, link Google Form** → `venue`, `whatsapp`, `instagram`, `registrationUrl`
+- **Cabang lomba, jadwal, syarat, FAQ, statistik** → `competitions`, `schedule`, `requirements`, `faq`, `stats`
+- **Foto** → taruh di `public/foto/galeri/`, push, galeri otomatis ter-update (nama file berawalan tanggal tampil paling depan)
+
+## Menjalankan di komputer
+
+```bash
+npm install
+npm run dev
+```
+
+## 🚀 Hosting di GitHub Pages
+
+1. Buat repo baru (kosong) bernama `festivalquranalazhfar`.
+2. Upload kodenya:
+   ```bash
+   git remote add origin https://github.com/USERNAME/festivalquranalazhfar.git
+   git push -u origin main
+   ```
+3. Repo → **Settings → Pages → Source: GitHub Actions**.
+4. Tunggu 1–2 menit. Situs tampil di `https://USERNAME.github.io/festivalquranalazhfar/`
+
+Base path diatur otomatis oleh workflow `.github/workflows/deploy.yml`.

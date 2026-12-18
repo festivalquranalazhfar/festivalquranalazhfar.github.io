@@ -1,0 +1,73 @@
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import { Amiri, Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import Link from "next/link";
+import Navbar from "@/components/Navbar";
+import { Crescent } from "@/components/Ornaments";
+import { festival, nav } from "@/data/festival";
+import "./globals.css";
+
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta" });
+const cormorant = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600", "700"], style: ["normal", "italic"], variable: "--font-cormorant" });
+const amiri = Amiri({ subsets: ["arabic"], weight: ["400", "700"], variable: "--font-amiri" });
+
+const themeScript = `(function(){try{var t=localStorage.getItem("tema");var d=t?t==="gelap":window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark",d)}catch(e){}})()`;
+
+export const metadata: Metadata = {
+  title: { default: `${festival.name} — ${festival.theme}`, template: `%s — ${festival.name}` },
+  description: festival.tagline,
+};
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  const wa = festival.whatsapp ? `https://wa.me/${festival.whatsapp}` : "";
+  const ig = festival.instagram ? `https://instagram.com/${festival.instagram}` : "";
+
+  return (
+    <html lang="id" className={`${jakarta.variable} ${cormorant.variable} ${amiri.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="min-h-screen bg-cream text-slate-900 antialiased dark:bg-night dark:text-slate-100">
+        <Navbar />
+        <main>{children}</main>
+
+        <footer className="relative overflow-hidden bg-emerald-950 text-emerald-100/70">
+          <div className="pattern-star absolute inset-0 opacity-[0.05]" />
+          <div className="relative mx-auto grid max-w-6xl gap-8 px-4 py-14 sm:grid-cols-3">
+            <div>
+              <p className="flex items-center gap-2 font-display text-2xl text-white">
+                <Crescent className="h-6 w-6 text-gold-300" /> {festival.name}
+              </p>
+              <p className="mt-3 text-sm leading-relaxed">{festival.tagline}</p>
+            </div>
+            <div>
+              <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-gold-300">Jelajahi</p>
+              <ul className="space-y-1.5 text-sm">
+                {nav.map((h) => (
+                  <li key={h.href}>
+                    <Link href={h.href} className="hover:text-gold-200">{h.title}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-gold-300">Lokasi & Kontak</p>
+              <p className="text-sm leading-relaxed">
+                {festival.venue}
+                <br />
+                {festival.city}
+              </p>
+              <div className="mt-3 flex flex-wrap gap-3 text-sm">
+                {wa && <a href={wa} className="hover:text-gold-200">WhatsApp panitia</a>}
+                {ig && <a href={ig} className="hover:text-gold-200">Instagram</a>}
+              </div>
+            </div>
+          </div>
+          <div className="relative border-t border-white/10 py-5 text-center text-xs">
+            © {new Date().getFullYear()} {festival.name} · {festival.organizer} · dibuat oleh {festival.madeBy}
+          </div>
+        </footer>
+      </body>
+    </html>
+  );
+}
